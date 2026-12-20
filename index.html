@@ -1,0 +1,347 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Як ти пізнаєш світ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Коротка анкета для дитини 5-11 років разом із мамою. Мама читає п'ять запитань вголос, а дитина обирає свою відповідь серед чотирьох картинок. У кінці з'являється один із чотирьох портретів: спостерігач, оповідач, діяч або дослідник, і кнопка запису на пробне заняття. Зелено-помаранчеві малюнки, замість смужки прогресу рахівниця соробан. Не діагностика, а спостереження за вподобаннями.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Концепт: мама й дитина дивляться в один екран. Картки з малюнками великі, щоб у них можна було тицяти пальцем. Прогрес показує рахівниця соробан. Малюнки лежать окремими файлами в img/, їх можна замінити файлами з тими ж іменами. */
+:root {
+  --bg: #F3F7E6;
+  --surface: #FFFFFF;
+  --ink: #1B2412;
+  --muted: #58634B;
+  --line: #D9E3C1;
+  --tint: #E8F1C8;
+  --lime: #A8D83F;
+  --orange: #FF7A1A;
+  --on-lime: #1B2412;
+  --on-orange: #1B1206;
+  --pic: #F3F7E6;
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bw: clamp(34px, 10vw, 46px);
+  --beamw: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11160C;
+    --surface: #1A2113;
+    --ink: #EDF3DF;
+    --muted: #A2AE91;
+    --line: #2C3721;
+    --tint: #243019;
+    --lime: #B6E24A;
+    --orange: #FF8A33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11160C;
+  --surface: #1A2113;
+  --ink: #EDF3DF;
+  --muted: #A2AE91;
+  --line: #2C3721;
+  --tint: #243019;
+  --lime: #B6E24A;
+  --orange: #FF8A33;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  padding-block: 20px 44px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 560px; margin-inline: auto; display: grid; gap: 22px; min-width: 0; }
+.brand { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.abacus { position: relative; height: calc(var(--bw) * 1.2); }
+.abacus .rod { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ink); opacity: .45; border-radius: 2px; }
+.abacus .beam { position: absolute; right: 0; top: 0; bottom: 0; width: var(--beamw); background: var(--ink); border-radius: 6px; }
+.bead {
+  position: absolute; top: 50%;
+  width: calc(var(--bw) * 1.2); height: calc(var(--bw) * .86);
+  margin-top: calc(var(--bw) * -.43);
+  left: calc(var(--j) * var(--bw));
+  color: var(--lime);
+  transition: left .55s cubic-bezier(.3, 1.25, .5, 1), color .3s ease;
+}
+.bead svg { display: block; width: 100%; height: 100%; }
+.bead.on {
+  color: var(--orange);
+  left: calc(100% - var(--beamw) - (4 - var(--j)) * var(--bw) - var(--bw) * 1.2);
+}
+
+.panel, .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(1.65rem, 7vw, 2.3rem); line-height: 1.15; }
+h2 { font-size: clamp(1.25rem, 5.5vw, 1.65rem); line-height: 1.25; }
+h1:focus, h2:focus { outline: none; }
+p { margin: 0; }
+.lead { font-size: 18px; max-width: 34em; }
+.fine { font-size: 14px; color: var(--muted); max-width: 40em; }
+.hint { font-size: 16px; font-weight: 600; color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 28px; border-radius: 999px;
+  font: 600 17px/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer;
+  border: 2px solid transparent;
+}
+.btn.primary { background: var(--orange); color: var(--on-orange); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { filter: brightness(1.05); }
+.link { justify-self: start; background: none; border: 0; padding: 8px 0; font: 500 15px var(--font-body); color: var(--muted); text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pic {
+  display: grid; gap: 8px; align-content: start; padding: 8px 8px 12px;
+  border: 3px solid var(--line); border-radius: 24px; background: var(--surface); color: var(--ink);
+  font: 500 15px/1.3 var(--font-body); text-align: center; cursor: pointer; min-width: 0;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.pic:hover { border-color: var(--lime); }
+.pic:active { transform: scale(.97); }
+.pic .img { display: block; background: var(--pic); border-radius: 16px; aspect-ratio: 1; overflow: hidden; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pic.sel { border-color: var(--orange); background: var(--tint); }
+
+.type { display: grid; gap: 10px; }
+.type + .type { border-top: 1px solid var(--line); padding-top: 20px; }
+.icon { width: 72px; height: 72px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; color: var(--on-lime); }
+.icon svg { width: 40px; height: 40px; }
+.type h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
+.kicker { font-weight: 600; font-size: 18px; }
+.dist { display: grid; gap: 10px; padding-top: 4px; }
+.row { display: grid; grid-template-columns: minmax(92px, 118px) minmax(0, 1fr) 22px; gap: 10px; align-items: center; font-size: 15px; }
+.track { height: 12px; border-radius: 6px; background: var(--tint); overflow: hidden; }
+.fill { height: 100%; border-radius: 6px; background: var(--lime); }
+.fill.top { background: var(--orange); }
+.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.trial { padding: 16px 18px; border-radius: 20px; background: var(--tint); }
+.actions { display: grid; gap: 10px; }
+
+.in { animation: rise .35s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .in { animation: none; }
+  .bead, .pic { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <div class="brand">Соробан Сокаль - Шептицький</div>
+  <div class="abacus" id="abacus" aria-hidden="true"><div class="rod"></div><div class="beam"></div></div>
+  <main id="screen" aria-live="polite"></main>
+</div>
+
+<script>
+(function () {
+  var SITE = "https://soroban-sorobanchik.lovable.app/";
+  var ORDER = ["obs", "nar", "act", "exp"];
+  /* Малюнки: img/q<номер питання>-<тип>.svg. Щоб замінити, підмініть файл із тим самим іменем. */
+  function imgSrc(i, k) { return "img/q" + (i + 1) + "-" + k + ".svg"; }
+
+  var ICONS = {
+    obs: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32 Q32 8 60 32 Q32 56 4 32 Z"/><circle cx="32" cy="32" r="8" fill="currentColor"/></svg>',
+    nar: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12 H54 V40 H30 L18 52 V40 H10 Z"/><path d="M20 22 H44 M20 30 H36"/></svg>',
+    act: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36 A20 20 0 1 1 32 54"/><path d="M4 28 L12 38 L22 32"/></svg>',
+    exp: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="27" r="15"/><path d="M38 38 L56 56"/></svg>'
+  };
+
+  var TYPES = {
+    obs: {
+      name: "Спостерігач",
+      lead: "Вашій дитині найлегше, коли вона бачить.",
+      text: "Вона помічає деталі, любить картинки, схеми й візерунки. Ментальна арифметика спирається на зорові образи: діти рахують на рахівниці соробан, а згодом уявляють її в голові. Така дитина має на що опертися."
+    },
+    nar: {
+      name: "Оповідач",
+      lead: "Ваша дитина добре сприймає слова й звуки.",
+      text: "Вона любить розмовляти, слухати й повторювати. На заняттях є робота на слух і усні відповіді, тож дитині, яка любить говорити, там є де це робити."
+    },
+    act: {
+      name: "Діяч",
+      lead: "Вашій дитині потрібно діяти руками.",
+      text: "Вона вчиться, коли може торкатися, будувати й пробувати. Навчання на соробані починається з реальної рахівниці: кісточки рухають пальцями, і лише потім діти вчаться уявляти їх."
+    },
+    exp: {
+      name: "Дослідник",
+      lead: "Вашу дитину цікавлять причини й закономірності.",
+      text: "Вона шукає, як усе влаштовано, і сама перевіряє свої помилки. Рахунок на соробані має чіткі правила, і така дитина має що досліджувати."
+    }
+  };
+
+  var QS = [
+    { q: "Що ти найбільше любиш робити вдома?", o: [
+      { k: "obs", t: "Малювати" },
+      { k: "nar", t: "Слухати й розповідати казки" },
+      { k: "act", t: "Будувати з кубиків" },
+      { k: "exp", t: "Розгадувати загадки" } ] },
+    { q: "Тобі подарували нову іграшку. Що ти зробиш?", o: [
+      { k: "obs", t: "Уважно розгляну" },
+      { k: "nar", t: "Послухаю, як вона звучить" },
+      { k: "act", t: "Одразу покручу й спробую" },
+      { k: "exp", t: "Дізнаюся, як вона працює" } ] },
+    { q: "Як тобі легше запам\u02BCятати вірш?", o: [
+      { k: "obs", t: "Уявлю картинки" },
+      { k: "nar", t: "Повторю вголос" },
+      { k: "act", t: "Рухатимусь і танцюватиму" },
+      { k: "exp", t: "Помічу, що повторюється" } ] },
+    { q: "Яка гра тобі подобається найбільше?", o: [
+      { k: "obs", t: "Пазли" },
+      { k: "nar", t: "Співати й розігрувати ролі" },
+      { k: "act", t: "Бігати з м\u02BCячем" },
+      { k: "exp", t: "Шашки та лабіринти" } ] },
+    { q: "Щось не виходить. Що ти робиш?", o: [
+      { k: "obs", t: "Прошу показати, як це робиться" },
+      { k: "nar", t: "Прошу пояснити словами" },
+      { k: "act", t: "Пробую ще раз" },
+      { k: "exp", t: "Шукаю, де помилка" } ] }
+  ];
+
+  var screen = document.getElementById("screen");
+  var abacus = document.getElementById("abacus");
+  var beads = [];
+  var state = { step: -1, answers: [], opts: [] };
+  var locked = false;
+
+  for (var j = 0; j < 5; j++) {
+    var b = document.createElement("div");
+    b.className = "bead";
+    b.style.setProperty("--j", j);
+    b.innerHTML = '<svg viewBox="0 0 48 34" preserveAspectRatio="none"><path d="M2 17 L24 3 L46 17 L24 31 Z" fill="currentColor" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>';
+    abacus.appendChild(b);
+    beads.push(b);
+  }
+
+  function setBeads(n) {
+    beads.forEach(function (b, idx) { b.classList.toggle("on", idx >= 5 - n); });
+  }
+
+  function shuffle(a) {
+    var r = a.slice();
+    for (var i = r.length - 1; i > 0; i--) {
+      var k = Math.floor(Math.random() * (i + 1));
+      var t = r[i]; r[i] = r[k]; r[k] = t;
+    }
+    return r;
+  }
+
+  function renderStart() {
+    state = { step: -1, answers: [], opts: QS.map(function (q) { return shuffle(q.o); }) };
+    setBeads(0);
+    screen.innerHTML =
+      '<section class="panel in">' +
+      '<p class="eyebrow">Разом із дитиною, 5–11 років</p>' +
+      '<h1>Як ти пізнаєш світ</h1>' +
+      '<p class="lead">Сядьте поруч. Мама читає питання вголос, а дитина обирає свою відповідь і натискає на неї. Правильних і неправильних відповідей немає.</p>' +
+      '<p class="lead">П\u02BCять питань, до трьох хвилин.</p>' +
+      '<button class="btn primary" id="go">Почати</button>' +
+      '<p class="fine">Це спостереження за вподобаннями дитини. Воно не ставить діагнозів, не вимірює здібності й не передбачає успіх у навчанні.</p>' +
+      '</section>';
+  }
+
+  function renderQ() {
+    var i = state.step, q = QS[i];
+    var html = '<section class="panel in">' +
+      '<p class="eyebrow">Питання ' + (i + 1) + ' з 5. Мама читає вголос</p>' +
+      '<h2 tabindex="-1" id="qh">' + q.q + '</h2>' +
+      '<p class="hint">Натисни свою відповідь</p>' +
+      '<div class="pics">' +
+      state.opts[i].map(function (o) {
+        return '<button class="pic' + (state.answers[i] === o.k ? " sel" : "") + '" data-k="' + o.k + '">' +
+          '<span class="img"><img src="' + imgSrc(i, o.k) + '" alt=""></span>' +
+          '<span>' + o.t + '</span></button>';
+      }).join("") +
+      '</div>' +
+      (i > 0 ? '<button class="link" id="back">Назад</button>' : "") +
+      '</section>';
+    screen.innerHTML = html;
+    var h = document.getElementById("qh");
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  function renderResult() {
+    var c = { obs: 0, nar: 0, act: 0, exp: 0 };
+    state.answers.forEach(function (k) { c[k]++; });
+    var max = Math.max(c.obs, c.nar, c.act, c.exp);
+    var tops = ORDER.filter(function (k) { return c[k] === max; });
+    setBeads(5);
+
+    var types = tops.map(function (k) {
+      var t = TYPES[k];
+      return '<div class="type">' +
+        '<div class="icon">' + ICONS[k] + '</div>' +
+        '<h2>' + t.name + '</h2>' +
+        '<p class="kicker">' + t.lead + '</p>' +
+        '<p>' + t.text + '</p>' +
+        '</div>';
+    }).join("");
+
+    var rows = ORDER.map(function (k) {
+      return '<div class="row"><span>' + TYPES[k].name + '</span>' +
+        '<div class="track"><div class="fill' + (c[k] === max ? " top" : "") + '" style="width:' + (c[k] / 5 * 100) + '%"></div></div>' +
+        '<span class="num">' + c[k] + '</span></div>';
+    }).join("");
+
+    var href = SITE + "?utm_source=quiz&utm_medium=web&utm_campaign=child-points&utm_content=" + tops[0];
+
+    screen.innerHTML =
+      '<section class="card in" id="card">' +
+      '<p class="eyebrow">' + (tops.length > 1 ? "Відповіді розділилися порівну, тому тут кілька портретів" : "Що обрала ваша дитина") + '</p>' +
+      '<div id="rh" tabindex="-1"></div>' +
+      types +
+      '<div class="dist" aria-label="Розподіл відповідей">' + rows + '</div>' +
+      '<p class="trial">Запитайте дитину, чому вона обрала саме ці картинки. Її пояснення розкаже більше, ніж підрахунок.</p>' +
+      '<p class="trial">Ментальна арифметика вимагає регулярної праці й терпіння. Безкоштовне пробне заняття покаже, як вона виглядає саме з вашою дитиною. Заняття проходять у Сокалі та Шептицькому.</p>' +
+      '<div class="actions"><a class="btn primary" href="' + href + '" target="_blank" rel="noopener">Записатися на пробне заняття</a></div>' +
+      '<p class="fine">Це спостереження за вподобаннями, а не діагноз. Щоб поділитися результатом, зробіть знімок екрана з карткою.</p>' +
+      '</section>' +
+      '<button class="btn ghost" id="again" style="margin-top:14px;width:100%">Пройти ще раз</button>';
+    var rh = document.getElementById("rh");
+    if (rh) rh.focus({ preventScroll: true });
+  }
+
+  screen.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("#go")) { state.step = 0; setBeads(0); renderQ(); return; }
+    if (t.closest("#back")) { state.step -= 1; setBeads(state.step); renderQ(); return; }
+    if (t.closest("#again")) { renderStart(); window.scrollTo({ top: 0 }); return; }
+    var pic = t.closest(".pic");
+    if (pic && !locked) {
+      locked = true;
+      state.answers[state.step] = pic.getAttribute("data-k");
+      var all = screen.querySelectorAll(".pic");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("sel");
+      pic.classList.add("sel");
+      setBeads(state.step + 1);
+      setTimeout(function () {
+        state.step += 1;
+        if (state.step < QS.length) renderQ(); else renderResult();
+        locked = false;
+      }, 480);
+    }
+  });
+
+  renderStart();
+})();
+</script>
+
+</body></html>
